@@ -1,0 +1,31 @@
+import requests
+from bs4 import BeautifulSoup
+
+# Website URL
+url = "https://quotes.toscrape.com/"
+
+# Send request to website
+response = requests.get(url)
+
+# Check website response
+if response.status_code == 200:
+
+    soup = BeautifulSoup(response.text, "html.parser")
+
+    print("WEB SCRAPER")
+    print("----------------------")
+
+    # Extract headlines (page title)
+    print("\nWEBSITE HEADLINE:")
+    print(soup.title.text)
+
+    # Extract quotes
+    print("\nINSPIRATIONAL QUOTES:")
+
+    quotes = soup.find_all("span", class_="text")
+
+    for i, quote in enumerate(quotes, start=1):
+        print(i, quote.text)
+
+else:
+    print("Unable to access website")
